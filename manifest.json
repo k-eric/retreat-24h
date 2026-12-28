@@ -1,0 +1,14 @@
+{
+  "name": "24-Hour Retreat Companion",
+  "short_name": "Retreat 24H",
+  "description": "Structured 24-hour retreat guide, journal, and offline tracker.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFF",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

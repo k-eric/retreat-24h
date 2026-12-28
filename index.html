@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24-Hour Retreat Companion</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>24-Hour Retreat Companion</h1>
+      <p>Offline schedule, phase journal, and phone calendar alert export.</p>
+    </header>
+
+    <section class="card">
+      <h2>1. Alerts &amp; Start Time</h2>
+      <label for="start-time">Retreat Start (Local Time)</label>
+      <input type="datetime-local" id="start-time" />
+      <div class="actions">
+        <button id="export-ics-btn" type="button">Download .ics Alerts</button>
+      </div>
+      <p class="hint">Import the downloaded .ics file into your phone calendar so reminders fire even with the screen locked.</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Active Phase Timer</h2>
+      <div id="active-block-title">Hour 00:00 - 01:00: Setup &amp; Transition</div>
+      <div id="timer-display">01:00:00</div>
+      <div class="actions">
+        <button id="start-pause-btn" type="button">Start</button>
+        <button id="reset-timer-btn" type="button">Reset</button>
+      </div>
+      <label for="block-select">Jump to Block</label>
+      <select id="block-select"></select>
+    </section>
+
+    <section class="card">
+      <h2>3. 4-Phase Journal (Auto-Saved)</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-phase="phase1">Phase 1: Surrender</button>
+        <button type="button" class="tab-btn" data-phase="phase2">Phase 2: Ebenezer</button>
+        <button type="button" class="tab-btn" data-phase="phase3">Phase 3: Appraisal</button>
+        <button type="button" class="tab-btn" data-phase="phase4">Phase 4: Vision</button>
+      </div>
+      <textarea id="journal-input" rows="8" placeholder="Write your notes for this phase..."></textarea>
+      <p id="save-status" class="hint">Saved locally.</p>
+    </section>
+    <section class="card">
+      <h2>4. Worship &amp; Sermon Tracker</h2>
+      <div class="checklist-group">
+        <h3>Part A: Gratitude &amp; Reflection</h3>
+        <label class="check-item"><input type="checkbox" data-check="a1" /> Number One - Dunsin Oyekan</label>
+        <label class="check-item"><input type="checkbox" data-check="a2" /> Thank You - Nathaniel Bassey</label>
+        <label class="check-item"><input type="checkbox" data-check="a3" /> Goodness of God - Bethel Music / Jenn Johnson</label>
+        <label class="check-item"><input type="checkbox" data-check="a4" /> Omemma - Chandler Moore</label>
+      </div>
+      <div class="checklist-group">
+        <h3>Part B: Stillness, Repentance &amp; Soaking</h3>
+        <label class="check-item"><input type="checkbox" data-check="b1" /> Fragrance to Fire - Dunsin Oyekan</label>
+        <label class="check-item"><input type="checkbox" data-check="b2" /> Spirit Move - Victoria Orenze</label>
+        <label class="check-item"><input type="checkbox" data-check="b3" /> I Surrender - Hillsong Worship</label>
+        <label class="check-item"><input type="checkbox" data-check="b4" /> Make Room - Community Music</label>
+      </div>
+      <div class="checklist-group">
+        <h3>Part C: Faith &amp; Declarations</h3>
+        <label class="check-item"><input type="checkbox" data-check="c1" /> More Than Gold - Judikay</label>
+        <label class="check-item"><input type="checkbox" data-check="c2" /> See A Victory - Elevation Worship</label>
+        <label class="check-item"><input type="checkbox" data-check="c3" /> Way Maker - Sinach</label>
+      </div>
+      <label for="sermon-takeaway">Sermon-to-Action Cap (Max 2 sentences: 1 conviction, 1 action)</label>
+      <textarea id="sermon-takeaway" rows="3" placeholder="1. Conviction: ...&#10;2. Action: ..."></textarea>
+    </section>
+
+    <section class="card">
+      <h2>5. 1-Page Blueprint Export</h2>
+      <p class="hint">Copies or prints all 4 phases and your sermon takeaway into one clean summary.</p>
+      <div class="actions">
+        <button id="copy-blueprint-btn" type="button">Copy Summary</button>
+        <button id="print-blueprint-btn" type="button">Print / Save PDF</button>
+      </div>
+      <p id="copy-status" class="hint"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
